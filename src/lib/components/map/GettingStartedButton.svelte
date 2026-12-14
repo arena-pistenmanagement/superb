@@ -3,24 +3,31 @@
 	import { CirclePlay } from 'lucide-svelte';
 	import { writeLocalStorageStarterGuide } from '$lib/utils/starter-guide';
 	import { X } from 'lucide-svelte';
-	import { Dialog } from 'bits-ui';
+	import { Button, Dialog } from 'bits-ui';
 
 	import { fade } from 'svelte/transition';
 	import GettingStartedDialog from './GettingStartedDialog.svelte';
 	import { starterGuideState } from '$lib/stores/starter-guide';
 </script>
 
-<Dialog.Root open={$starterGuideState == 'open'}>
-	<Dialog.Trigger>
+<Dialog.Root
+	open={$starterGuideState == 'open'}
+	onOpenChange={(open) => {
+		if (open) writeLocalStorageStarterGuide('open');
+	}}
+>
+	<Dialog.Trigger asChild let:builder={dialogTrigger}>
 		<Tooltip.Root openDelay={150}>
 			<div class="z-30 text-zinc-700">
-				<Tooltip.Trigger>
-					<button
-						on:click={() => writeLocalStorageStarterGuide('open')}
+				<Tooltip.Trigger asChild let:builder={tooltipTrigger}>
+					<Button.Root
+						type="button"
+						builders={[dialogTrigger, tooltipTrigger]}
+						aria-label="Open getting started guide"
 						class="h-10 w-10 flex items-center justify-center bg-[#F0FFF3] rounded-full shadow-lg border border-zinc-700"
 					>
 						<CirclePlay size="20" strokeWidth="1.5" />
-					</button>
+					</Button.Root>
 				</Tooltip.Trigger>
 				<Tooltip.Content side="left">
 					<p>Open getting started guide</p>

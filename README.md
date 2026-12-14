@@ -138,7 +138,7 @@ The web application is built with:
 
 ### Requirements
 
-- Node.js 20 or later;
+- Node.js 24.x;
 - npm;
 - access to the required public geospatial services and datasets.
 

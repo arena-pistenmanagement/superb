@@ -69,15 +69,18 @@
 					class="border border-zinc-600 cursor-pointer bg-[#F0FFF3] hover:bg-[#c3e3c9] transition-all rounded-full w-fit h-fit pointer-events-auto"
 				>
 					<Tooltip.Root openDelay={150}>
-						<Tooltip.Trigger class="flex">
-							<Button
-								color="ghost"
-								class="border-0 rounded-full hover:rounded-full shadow-lg !px-10 text-xs lg:text-sm"
-								on:click={handleCompare}
-							>
-								Compare
-								<SplitSquareHorizontal strokeWidth="1.5" size="16" />
-							</Button>
+						<div class="flex">
+							<Tooltip.Trigger asChild let:builder>
+								<Button
+									builders={[builder]}
+									color="ghost"
+									class="border-0 rounded-full hover:rounded-full shadow-lg !px-10 text-xs lg:text-sm"
+									on:click={handleCompare}
+								>
+									Compare
+									<SplitSquareHorizontal strokeWidth="1.5" size="16" />
+								</Button>
+							</Tooltip.Trigger>
 							{#if $helpTracker == 2 && $helpActive}
 								<span
 									class="relative -ml-2 outline outline-white outline-1.5 rounded-full flex h-3 w-3"
@@ -88,7 +91,7 @@
 									<span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
 								</span>
 							{/if}
-						</Tooltip.Trigger>
+						</div>
 						<Tooltip.Content>
 							<p>Compare two datasets on a split-screen</p>
 						</Tooltip.Content>
@@ -129,8 +132,9 @@
 			class="border border-zinc-600 cursor-pointer bg-[#F0FFF3] hover:bg-[#c3e3c9] flex rounded-full w-fit"
 		>
 			<Tooltip.Root openDelay={150}>
-				<Tooltip.Trigger>
+				<Tooltip.Trigger asChild let:builder>
 					<Button
+						builders={[builder]}
 						color="ghost"
 						class="border-0 rounded-full hover:rounded-full shadow-lg  px-5"
 						on:click={() => species_scenario_B.set(undefined)}

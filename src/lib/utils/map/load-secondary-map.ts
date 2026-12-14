@@ -14,7 +14,7 @@ export default async function loadSecondaryMap(
 ): Promise<[mapboxgl.Map, MapboxDraw, CompareType]> {
 	const secondaryMap = new mapbox.Map({
 		container: secondaryMapContainer,
-		style: `mapbox://styles/juliasiemens/clxyggkdq001501qvcm225qov`,
+		style: `mapbox://styles/powergis/cmxhn84lv000o01qyarjl7gj3`,
 		center: map.getCenter(),
 		zoom: map.getZoom(),
 		pitch: 0,

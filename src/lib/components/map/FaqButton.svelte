@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { X } from 'lucide-svelte';
-	import { Dialog } from 'bits-ui';
+	import { Button, Dialog } from 'bits-ui';
 	import * as Tooltip from '$lib/components/ui/tooltip';
 	import { fade } from 'svelte/transition';
 	import Faq from '../Faq.svelte';
@@ -8,15 +8,17 @@
 </script>
 
 <Dialog.Root open={$faqDialogOpen}>
-	<Dialog.Trigger>
+	<Dialog.Trigger asChild let:builder={dialogTrigger}>
 		<Tooltip.Root openDelay={150}>
 			<div class="z-30 text-zinc-700">
-				<Tooltip.Trigger>
-					<button
+				<Tooltip.Trigger asChild let:builder={tooltipTrigger}>
+					<Button.Root
+						type="button"
+						builders={[dialogTrigger, tooltipTrigger]}
 						class="h-10 w-10 flex items-center justify-center border border-zinc-500 bg-[#F0FFF3] rounded-full shadow-lg text-xs"
 					>
 						FAQ
-					</button>
+					</Button.Root>
 				</Tooltip.Trigger>
 				<Tooltip.Content side="left">
 					<p>Frequently asked questions</p>

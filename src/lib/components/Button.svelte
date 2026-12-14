@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { builderActions, getAttrs, type Builder } from 'bits-ui';
 	import { createEventDispatcher } from 'svelte';
 	import { tv } from 'tailwind-variants';
 
@@ -14,6 +15,7 @@
 	export let disabled: boolean = false;
 	export let id: string | undefined = undefined;
 	export let extraStyle: string = '';
+	export let builders: Builder[] = [];
 
 	const button = tv({
 		base: 'rounded-lg px-4 py-1 transition-all flex gap-1 items-center border ring-none focus:ring-none',
@@ -53,8 +55,10 @@
 </script>
 
 <button
+	use:builderActions={{ builders }}
+	{...getAttrs(builders)}
 	{disabled}
-	{id}
+	{...id === undefined ? {} : { id }}
 	on:click={onClick}
 	class="{$$restProps.class} {style} {disabled
 		? 'cursor-not-allowed opacity-50 text-dark'

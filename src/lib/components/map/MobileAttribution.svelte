@@ -1,20 +1,23 @@
 <script lang="ts">
 	import { Info, X } from 'lucide-svelte';
-	import { Dialog } from 'bits-ui';
+	import { Button, Dialog } from 'bits-ui';
 	import * as Tooltip from '$lib/components/ui/tooltip';
 	import { fade } from 'svelte/transition';
 </script>
 
 <Dialog.Root>
-	<Dialog.Trigger>
+	<Dialog.Trigger asChild let:builder={dialogTrigger}>
 		<Tooltip.Root openDelay={150}>
 			<div class="z-30 text-zinc-700">
-				<Tooltip.Trigger>
-					<button
+				<Tooltip.Trigger asChild let:builder={tooltipTrigger}>
+					<Button.Root
+						type="button"
+						builders={[dialogTrigger, tooltipTrigger]}
+						aria-label="See attribution"
 						class="h-10 w-10 flex items-center justify-center border border-zinc-500 bg-[#F0FFF3] rounded-full shadow-lg"
 					>
 						<Info size="20" strokeWidth="1.5" />
-					</button>
+					</Button.Root>
 				</Tooltip.Trigger>
 				<Tooltip.Content side="left">
 					<p>See attribution</p>

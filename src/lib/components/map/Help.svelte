@@ -33,9 +33,13 @@
 				<span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
 			</span>
 		{/if}
-		<Tooltip.Trigger>
+		<Tooltip.Trigger asChild let:builder>
 			<button
-				on:click={() => activateHelp()}
+				type="button"
+				{...builder}
+				use:builder.action
+				aria-label="Activate Help"
+				on:click={activateHelp}
 				class="h-10 w-10 flex items-center justify-center border border-zinc-700 bg-[#F0FFF3] rounded-full shadow-lg"
 			>
 				<CircleHelp size="20" strokeWidth="1.5" />

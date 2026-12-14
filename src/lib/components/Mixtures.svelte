@@ -274,11 +274,11 @@
 </script>
 
 <Dialog.Root bind:open={isOpen}>
-	<Dialog.Trigger>
-		<div id="mixturesBtn" class="inline-flex rounded-lg mr-2">
+	<div id="mixturesBtn" class="inline-flex rounded-lg mr-2">
+		<Dialog.Trigger asChild let:builder>
 			<Button
+				builders={[builder]}
 				disabled={!$species_scenario_A || $isLoadingSpecies}
-				on:click={() => mixtureDialogOpen.set(!$mixtureDialogOpen)}
 				class="flex flex-col items-start"
 			>
 				<div class="flex gap-2 w-full">
@@ -293,16 +293,16 @@
 					3. View potential compositions
 				</p>
 			</Button>
-			{#if $helpTracker == 3 && $helpActive}
-				<span class="relative -ml-2 -mt-1 outline outline-white rounded-full flex h-3 w-3">
-					<span
-						class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"
-					></span>
-					<span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-				</span>
-			{/if}
-		</div>
-	</Dialog.Trigger>
+		</Dialog.Trigger>
+		{#if $helpTracker == 3 && $helpActive}
+			<span class="relative -ml-2 -mt-1 outline outline-white rounded-full flex h-3 w-3">
+				<span
+					class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"
+				></span>
+				<span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+			</span>
+		{/if}
+	</div>
 	<Dialog.Portal>
 		<Dialog.Content class="max-h-vdh h-[95%] bg-gray-100 !px-2 lg:px-5">
 			<Dialog.Title>
@@ -370,8 +370,8 @@
 					<div class="flex flex-col">
 						{#if !$isMobileDevice}<Label>Selected species</Label>{/if}
 						<DropdownMenu.Root closeOnItemClick={true} typeahead={false}>
-							<DropdownMenu.Trigger>
-								<Button color="secondary" class="w-full min-w-[180px] lg:px-4"
+							<DropdownMenu.Trigger asChild let:builder>
+								<Button builders={[builder]} color="secondary" class="w-full min-w-[180px] lg:px-4"
 									><div class="w-full flex justify-center">{$species_scenario_A?.species_name}</div>
 									<Sprout strokeWidth="1.5" size="16" />
 								</Button>

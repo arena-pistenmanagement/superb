@@ -9,6 +9,7 @@
 		location,
 		species_scenario_A,
 		species_scenario_B,
+		selectedDataBasis,
 		mixtureDialogOpen,
 		helpTracker,
 		isMobileDevice,
@@ -24,7 +25,6 @@
 	import Export from '../Export.svelte';
 	import LocationSetter from './LocationSetter.svelte';
 	import Provenance from './Provenance.svelte';
-	import { delay } from '$lib/utils.js';
 	import handleActiveButtons from '$lib/utils/map/active-button-handler.js';
 	import getMobileDevice from '$lib/utils/map/is-mobile-device';
 	import { starterGuideState } from '$lib/stores/starter-guide';
@@ -34,6 +34,8 @@
 
 	let map: mapboxgl.Map;
 	let secondaryMap: mapboxgl.Map | undefined = undefined;
+	let mapReady = false;
+	let secondaryMapReady = false;
 	let draw: MapboxDraw | undefined;
 	let secondaryDraw: MapboxDraw | undefined;
 	let mapContainer: HTMLDivElement;
@@ -92,11 +94,13 @@
 		if (map) map.remove();
 	});
 
-	species_scenario_A.subscribe(async (value) => {
-		if (map && value) {
-			await setLayer(value, map);
-		}
-	});
+	$: if (mapReady && $species_scenario_A) {
+		void setLayer($species_scenario_A, map, $selectedDataBasis);
+	}
+
+	$: if (secondaryMapReady && secondaryMap && $species_scenario_B) {
+		void setLayer($species_scenario_B, secondaryMap, $selectedDataBasis);
+	}
 
 	species_scenario_B.subscribe(async (value) => {
 		if (value && Object.hasOwn(value, 'species_name')) {
@@ -113,16 +117,14 @@
 					secondaryMap.on('draw.update', getSecondaryLocation);
 					const loadedSecondaryMap = secondaryMap;
 					loadedSecondaryMap.once('idle', () => {
-						void setLayer(value, loadedSecondaryMap);
+						if (secondaryMap === loadedSecondaryMap) secondaryMapReady = true;
 					});
 				}
-			} else {
-				await delay(100);
-				if (secondaryMap && secondaryMapContainer) setLayer(value, secondaryMap);
 			}
 		}
 
 		if (value == undefined && secondaryMap) {
+			secondaryMapReady = false;
 			secondaryMap.remove();
 			secondaryMap = undefined;
 			secondaryDraw = undefined;
@@ -133,7 +135,7 @@
 	async function loadMap() {
 		map = new mapbox.Map({
 			container: mapContainer,
-			style: `mapbox://styles/juliasiemens/clxyggkdq001501qvcm225qov`,
+			style: `mapbox://styles/powergis/cmxhn84lv000o01qyarjl7gj3`,
 			center: $isMobileDevice ? [10, 40] : [0, 57], // center of europe
 			zoom: $isMobileDevice ? 2 : 3,
 			pitch: 0,
@@ -163,6 +165,7 @@
 				maxzoom: 14
 			});
 			map.setTerrain({ source: 'mapbox-dem', exaggeration: 1.5 });
+			mapReady = true;
 		});
 
 		map.on('error', function (event) {

@@ -194,8 +194,10 @@
 			<div class="flex flex-col w-full justify-between items-fit">
 				<p class="w-full mb-2 border-b border-zinc-300 font-light">Species</p>
 				<DropdownMenu.Root closeOnItemClick={true} typeahead={false}>
-					<DropdownMenu.Trigger>
-						<Button color="secondary" class="w-full flex justify-center">{species}</Button>
+					<DropdownMenu.Trigger asChild let:builder>
+						<Button builders={[builder]} color="secondary" class="w-full flex justify-center">
+							{species}
+						</Button>
 					</DropdownMenu.Trigger>
 					<DropdownMenu.Content align="start" class="border border-zinc-700 w-fit shadow-lg ">
 						<Search bind:speciesList sortKey="english_name" />
@@ -282,8 +284,8 @@
 				<h3 class="w-full mb-2 border-b border-zinc-300 font-light">Climate scenario</h3>
 				<div>
 					<Tooltip.Root openDelay={150}>
-						<Tooltip.Trigger>
-							<div class="flex justify-between gap-1">
+						<Tooltip.Trigger asChild let:builder>
+							<div {...builder} use:builder.action class="flex justify-between gap-1">
 								<button
 									disabled={year == 1995}
 									class="rounded-lg px-4 py-1 transition-all flex gap-1 items-center text-sm {year !=
@@ -319,8 +321,8 @@
 				<h3 class="w-full mb-2 border-b border-zinc-300 font-light">Databasis</h3>
 				<div>
 					<Tooltip.Root openDelay={150}>
-						<Tooltip.Trigger>
-							<div class="flex lg:flex-wrap justify-between gap-1">
+						<Tooltip.Trigger asChild let:builder>
+							<div {...builder} use:builder.action class="flex lg:flex-wrap justify-between gap-1">
 								<button
 									disabled={$provenanceIsOpen}
 									class="rounded-lg px-4 py-1 w-1/2 lg:w-auto text-sm {tempDataBasis ==
@@ -383,8 +385,9 @@
 	class="border border-zinc-600 cursor-pointer bg-gray-100 hover:bg-[#c3e3c9] rounded-full lg:w-fit pointer-events-auto lg:z-40 z-20 shadow-lg"
 >
 	<Tooltip.Root>
-		<Tooltip.Trigger>
+		<Tooltip.Trigger asChild let:builder>
 			<Button
+				builders={[builder]}
 				color="ghost"
 				class="border-0 rounded-full hover:rounded-full shadow-lg lg:!px-6 !px-3 text-xs lg:text-sm"
 				on:click={() => {

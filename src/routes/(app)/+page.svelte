@@ -9,6 +9,9 @@
 	import { onMount } from 'svelte';
 	import getMobileDevice from '$lib/utils/map/is-mobile-device';
 
+	export let params = {};
+	params;
+
 	let innerWidth: number;
 
 	lookup.set(structuredClone(Object.values(lookupJson)) as Dataset);

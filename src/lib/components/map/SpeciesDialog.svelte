@@ -5,6 +5,7 @@
 	import {
 		lookup,
 		species_scenario_A,
+		species_scenario_B,
 		isLoadingSpecies,
 		speciesDialogOpen,
 		selectedDataBasis,
@@ -109,10 +110,16 @@
 	});
 
 	function changeTempSelectedDatabasis(value: DataBasis) {
-		if (!value) return;
-		tempSelectedDataBasis = value;
 		const sortKey = value === 'Suitability' ? 'suitability' : 'productivity';
 		speciesList = orderBySubKey(speciesList, sortKey, 'ref');
+
+		const unavailable =
+			value === 'Productivity'
+				? [$species_scenario_A, $species_scenario_B].find(
+						(band) => band?.has_productivity === 'false'
+					)
+				: undefined;
+		if ($species_scenario_A) selectedDataBasis.set(value);
 
 		if (
 			(value == 'Productivity' && extendedBand?.has_productivity == 'true') ||
@@ -127,11 +134,18 @@
 					});
 				}
 			}, 200);
-		} else if (value == 'Productivity' && extendedBand?.has_productivity == 'false') {
+		}
+
+		const missingData =
+			unavailable ??
+			(value === 'Productivity' && extendedBand?.has_productivity === 'false'
+				? extendedBand
+				: undefined);
+		if (missingData) {
 			toast.message(CustomToast, {
 				componentProps: {
 					title: 'Attention',
-					description: `${extendedBand?.species_name} has no data for productivity`
+					description: `${missingData.species_name} has no data for productivity`
 				},
 				duration: 5000
 			});
@@ -220,7 +234,7 @@
 					value={tempSelectedDataBasis}
 					onValueChange={(value) => {
 						if (value === 'Suitability' || value === 'Productivity') {
-							changeTempSelectedDatabasis(value);
+							tempSelectedDataBasis = value;
 						}
 					}}
 					class="p-0 m-0 w-full"
@@ -240,7 +254,7 @@
 				<Loader />
 			</div>
 		{:else}
-			{#each Object.values(speciesList) as band}
+			{#each Object.values(speciesList) as band (band.id)}
 				<div
 					id="dom-{band.id}"
 					class="bg-white flex flex-col justify-between items-center border border-zinc-700 rounded-lg my-1 overflow-hidden shadow-lg snap-start"
@@ -257,7 +271,7 @@
 									<p class="text-sm lg:text-md">{band.species_name}</p>
 									<p class="text-xs italic">{band.english_name}</p>
 								</div>
-								<div class="lg:w-36 w-24 h-14 pointer-events-none">
+								<div class="relative lg:w-36 w-24 h-14 overflow-hidden pointer-events-none">
 									<LineChartPreview {band} {tempSelectedDataBasis} />
 								</div>
 							</div>

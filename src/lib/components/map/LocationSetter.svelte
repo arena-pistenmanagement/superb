@@ -218,27 +218,29 @@
 					<Trash strokeWidth="1.5" size="16" />
 				</Button>
 				<Tooltip.Root openDelay={150}>
-					<Tooltip.Trigger class="inline-flex w-1/2">
-						<Button
-							size="sm"
-							color="secondary"
-							disabled={!$location}
-							on:click={confirmLocation}
-							class="w-full py-1 px-6 flex items-center justify-center"
-						>
-							Confirm Location
-							<Check strokeWidth="1.5" size="16" />
-						</Button>
-						{#if $helpTracker == 0 && $helpActive}
-							<span
-								class="relative -ml-2 -mt-1 mr-2 outline outline-white rounded-full flex h-3 w-3"
+					<Tooltip.Trigger asChild let:builder>
+						<div {...builder} use:builder.action class="inline-flex w-1/2">
+							<Button
+								size="sm"
+								color="secondary"
+								disabled={!$location}
+								on:click={confirmLocation}
+								class="w-full py-1 px-6 flex items-center justify-center"
 							>
+								Confirm Location
+								<Check strokeWidth="1.5" size="16" />
+							</Button>
+							{#if $helpTracker == 0 && $helpActive}
 								<span
-									class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"
-								></span>
-								<span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-							</span>
-						{/if}
+									class="relative -ml-2 -mt-1 mr-2 outline outline-white rounded-full flex h-3 w-3"
+								>
+									<span
+										class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"
+									></span>
+									<span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+								</span>
+							{/if}
+						</div>
 					</Tooltip.Trigger>
 					<Tooltip.Content side="bottom">
 						<p>Select a location to proceed by setting<br /> a point or searching for an address</p>

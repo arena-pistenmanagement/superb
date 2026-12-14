@@ -1,28 +1,31 @@
-import type { SpeciesData } from '../types';
+import type { DataBasis, SpeciesData } from '../types';
 import type mapboxgl from 'mapbox-gl';
-import { provenanceIsOpen, selectedDataBasis, thresholds } from '$lib/stores/map-store';
+import { provenanceIsOpen, thresholds } from '$lib/stores/map-store';
 import { geoserverUrl } from '$lib/utils/map/geoserver';
 import { get } from 'svelte/store';
 
-export default async function setLayer(element: SpeciesData, map: mapboxgl.Map) {
+const layerRequests = new WeakMap<mapboxgl.Map, symbol>();
+
+export default async function setLayer(
+	element: SpeciesData,
+	map: mapboxgl.Map,
+	dataBasis: DataBasis
+) {
+	const request = Symbol();
+	layerRequests.set(map, request);
+
 	// list of bands from json start with 0 , bands uploaded in Geoserver with 1
-	if (element != undefined) {
+	if (element && (dataBasis !== 'Productivity' || element.has_productivity !== 'false')) {
 		const band: number = element.band_number;
 		const datasetName: string = element.file_name;
-		const type: string = get(selectedDataBasis) == 'Suitability' ? 'suit' : 'prod';
-
-		for (const layer of map.getStyle().layers) {
-			if (layer.type == 'raster' && !['satellite', element.file_name].includes(layer.id)) {
-				map.removeLayer(layer.id);
-				map.removeSource(layer.id);
-				map.triggerRepaint();
-			}
-		}
+		const type = dataBasis === 'Suitability' ? 'suit' : 'prod';
 
 		const boundaryResponse = await fetch(
 			`${geoserverUrl}/bfw/${type}_${datasetName}/gwc/service/wmts?REQUEST=GetCapabilities&service=wmts&version=1.1.0`
 		);
 		const text = await boundaryResponse.text();
+		const style = map.getStyle();
+		if (layerRequests.get(map) !== request || !style) return;
 
 		let upperBound: string | string[] = text.split('ows:UpperCorner')[1];
 		upperBound = upperBound.substring(1, upperBound.length - 2).split(' ');
@@ -36,7 +39,7 @@ export default async function setLayer(element: SpeciesData, map: mapboxgl.Map) 
 			throw new Error('GeoServer returned invalid layer bounds');
 		}
 
-		const scale = get(selectedDataBasis) == 'Suitability' ? 'suitabilities' : 'productivities';
+		const scale = dataBasis === 'Suitability' ? 'suitabilities' : 'productivities';
 		let species_thresholds = get(thresholds)[scale][element.file_name];
 
 		if (scale == 'suitabilities') {
@@ -48,6 +51,14 @@ export default async function setLayer(element: SpeciesData, map: mapboxgl.Map) 
 			`&bbox={bbox-epsg-3857}&format=image/png&service=WMS&version=1.3.0&request=GetMap&crs=EPSG:3857` +
 			`&transparent=true&width=256&height=256&styles=bfw:style_${type}_${band}&` +
 			`env=low:${species_thresholds[0]};medium:${species_thresholds[1]}`;
+
+		for (const layer of style.layers) {
+			if (layer.type == 'raster' && !['satellite', datasetName].includes(layer.id)) {
+				map.removeLayer(layer.id);
+				map.removeSource(layer.id);
+				map.triggerRepaint();
+			}
+		}
 
 		if (!map.getLayer(datasetName)) {
 			map.addSource(`${datasetName}`, {

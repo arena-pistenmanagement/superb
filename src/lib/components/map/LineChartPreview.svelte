@@ -3,7 +3,7 @@
 	import type { ChartData as ChartJsData, ChartOptions, ScriptableContext } from 'chart.js';
 	import { isLoadingSpecies, lineChartData } from '$lib/stores/map-store';
 	import { Line } from 'svelte-chartjs';
-	import { type DataBasis, type SpeciesData } from '$lib/utils/types';
+	import { type ChartData, type DataBasis, type SpeciesData } from '$lib/utils/types';
 	import { thresholdsColor } from '$lib/utils/map/color-styling';
 	import { superb_labels } from '../special_species';
 
@@ -25,16 +25,18 @@
 		return (values ?? [0, 0, 0, 0]).map((value) => value ?? Number.NaN);
 	}
 
-	function createData(): ChartJsData<'line', number[], string> {
+	function createData(
+		band: SpeciesData,
+		series: ChartData[DataBasis],
+		isLoading: boolean
+	): ChartJsData<'line', number[], string> {
 		const key = `species-id-${band.id}` as const;
 		const fallback = [0, 0, 0, 0];
 		return {
 			labels: superb_labels(band.species_name),
 			datasets: [
 				{
-					data: $isLoadingSpecies
-						? fallback
-						: chartValues($lineChartData[tempSelectedDataBasis].rcp45[key]),
+					data: isLoading ? fallback : chartValues(series.rcp45[key]),
 					fill: false,
 					cubicInterpolationMode: 'monotone',
 					tension: 0.3,
@@ -46,9 +48,7 @@
 					spanGaps: true
 				},
 				{
-					data: $isLoadingSpecies
-						? fallback
-						: chartValues($lineChartData[tempSelectedDataBasis].rcp85[key]),
+					data: isLoading ? fallback : chartValues(series.rcp85[key]),
 					fill: false,
 					cubicInterpolationMode: 'monotone',
 					tension: 0.3,
@@ -63,11 +63,12 @@
 		};
 	}
 
-	$: data = createData();
+	$: data = createData(band, $lineChartData[tempSelectedDataBasis], $isLoadingSpecies);
 
 	$: options = {
 		responsive: true,
 		maintainAspectRatio: false,
+		layout: { padding: { top: 4 } },
 		scales: {
 			x: {
 				type: 'category',
@@ -80,7 +81,7 @@
 				grid: { drawOnChartArea: false },
 				title: { display: true },
 				min: -10,
-				max: tempSelectedDataBasis === 'Suitability' ? 110 : 60
+				...(tempSelectedDataBasis === 'Suitability' ? { max: 110 } : { suggestedMax: 60 })
 			}
 		},
 		plugins: {
