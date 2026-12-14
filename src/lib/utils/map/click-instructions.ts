@@ -29,7 +29,8 @@ export default function setClickInstructions() {
 			clearToasts();
 			const id = toast.message(CustomToast, {
 				componentProps: {
-					description: 'Click Location. Select a point via the map or search box and confirm.'
+					description:
+						'Click <strong>Location</strong>. <br/>Select a point via the map or search box and confirm.'
 				},
 				duration: Infinity
 			});
@@ -40,7 +41,7 @@ export default function setClickInstructions() {
 			const id = toast.message(CustomToast, {
 				componentProps: {
 					description:
-						'Select a species. You can compare suitability and productivity in a graph and on the map.'
+						'Select a <strong>species</strong>. <br/>You can compare suitability and productivity in a graph and on the map.'
 				},
 				duration: Infinity
 			});
@@ -51,7 +52,7 @@ export default function setClickInstructions() {
 			const id = toast.message(CustomToast, {
 				componentProps: {
 					description:
-						'You can compare productivity and suitability between species. To enable the slider, click Compare at the bottom.'
+						'You can <strong>compare</strong> productivity and suitability between species. <br/>To enable the slider, click Compare at the bottom.'
 				},
 				duration: Infinity
 			});
@@ -62,7 +63,7 @@ export default function setClickInstructions() {
 			const id = toast.message(CustomToast, {
 				componentProps: {
 					description:
-						'You can adjust climate scenarios, species, year and data basis by clicking the pills at the bottom.'
+						'You can <strong>adjust</strong> climate scenarios, species, year and data basis by clicking the pills at the bottom.'
 				},
 				duration: Infinity
 			});
@@ -72,7 +73,8 @@ export default function setClickInstructions() {
 			clearToasts();
 			const id = toast.message(CustomToast, {
 				componentProps: {
-					description: 'Click Composition to discover suitable compositions of different species.'
+					description:
+						'Click <strong>Composition</strong> to discover suitable compositions of different species.'
 				},
 				duration: Infinity
 			});
@@ -94,8 +96,8 @@ export default function setClickInstructions() {
 			const id = toast.message(CustomToast, {
 				componentProps: {
 					description:
-						'Get suitable seeds for the selected main species. Close Species Compositions and click Provenance.' +
-						`${get(species_scenario_A)?.cluster_band == null ? ` Warning! ${get(species_scenario_A)?.species_name} has no provenance data. Select a different species or proceed.` : ''}`
+						'Get suitable seeds for the selected main species. <br/>Close Species Compositions and click <strong>Provenance</strong>.' +
+						`${get(species_scenario_A)?.cluster_band == null ? `<br/><br/>Warning! ${get(species_scenario_A)?.species_name} has no provenance data. Select a different species or proceed.` : ''}`
 				},
 				duration: Infinity
 			});
@@ -107,8 +109,8 @@ export default function setClickInstructions() {
 				componentProps: {
 					description:
 						get(species_scenario_A)?.cluster_band != null
-							? 'A subset of seed stands will be saved in the output. Export the report to view the most suitable ones.'
-							: 'Generate a report to export the analysis.'
+							? 'A subset of seed stands will be saved in the output. <strong>Export the report</strong> to view the most suitable ones.'
+							: '<strong>Generate a report</strong> to export the analysis.'
 				},
 				duration: Infinity
 			});

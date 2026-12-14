@@ -61,7 +61,8 @@
 			let id = toast.message(CustomToast, {
 				componentProps: {
 					title: 'Welcome',
-					description: 'For instructions, click the question mark in the right menu below.'
+					description:
+						'For <strong>Instructions</strong>, click the question mark in the right menu below.'
 				},
 				duration: 10000
 			});
@@ -83,7 +84,8 @@
 			toast.message(CustomToast, {
 				componentProps: {
 					title: 'Welcome',
-					description: 'For instructions, click the question mark in the right menu below.'
+					description:
+						'For <strong>Instructions</strong>, click the question mark in the right menu below.'
 				},
 				duration: 10000
 			});

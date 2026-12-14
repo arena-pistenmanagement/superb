@@ -60,7 +60,7 @@ export async function queryPointFeature(lon: number, lat: number): Promise<boole
 						componentProps: {
 							title: 'Out of bounds',
 							description:
-								'The selected location does not overlap the dataset. Select a different point via the map or search box and confirm.'
+								'The selected <strong>location</strong> does not overlap the dataset. <br/>Select a different point via the map or search box and confirm.'
 						},
 						duration: 60000
 					});

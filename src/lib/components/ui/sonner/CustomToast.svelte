@@ -9,7 +9,9 @@
 <div class="toaster group">
 	<p class="font-semibold">{title ? title : 'Instructions'}</p>
 	<div class="group-[.toast]:text-muted-foreground">
-		<p>{description}</p>
+		<!-- Descriptions contain application-authored instruction markup. -->
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+		<p>{@html description}</p>
 
 		{#if description.endsWith('proceed.')}
 			<div class="w-full flex justify-end">
