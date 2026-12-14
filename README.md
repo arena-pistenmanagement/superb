@@ -6,6 +6,12 @@ The tool was developed in the context of the [SUPERB project](https://forest-res
 
 > Seed4Forest is a decision-support tool. Its results should be interpreted together with local ecological knowledge, forest management experience, legal requirements, and site-specific assessments.
 
+## Important
+
+To maintain public repository SUPERB push into public-readiness branch.
+Do not merge that branch into main before proper testing.
+The main branch of the bfw-superb repo is the published version.
+
 ## Features
 
 ### Location-based assessment
